@@ -1,0 +1,100 @@
+
+Q1. Previous day's sales (LAG)
+region | sale_date | amount | prev_amount
+North | 2026-01-01 | 754 | None
+North | 2026-01-02 | 125 | 754
+North | 2026-01-03 | 381 | 125
+North | 2026-01-04 | 328 | 381
+North | 2026-01-05 | 854 | 328
+North | 2026-01-06 | 792 | 854
+(180 rows)
+
+Q2. Next day's sales (LEAD)
+region | sale_date | amount | next_amount
+North | 2026-01-01 | 754 | 125
+North | 2026-01-02 | 125 | 381
+North | 2026-01-03 | 381 | 328
+North | 2026-01-04 | 328 | 854
+North | 2026-01-05 | 854 | 792
+North | 2026-01-06 | 792 | 658
+(180 rows)
+
+Q3. Day-on-day change
+region | sale_date | amount | change
+North | 2026-01-01 | 754 | None
+North | 2026-01-02 | 125 | -629
+North | 2026-01-03 | 381 | 256
+North | 2026-01-04 | 328 | -53
+North | 2026-01-05 | 854 | 526
+North | 2026-01-06 | 792 | -62
+(180 rows)
+
+Q4. Running total per region
+region | sale_date | amount | running_total
+North | 2026-01-01 | 754 | 754
+North | 2026-01-02 | 125 | 879
+North | 2026-01-03 | 381 | 1260
+North | 2026-01-04 | 328 | 1588
+North | 2026-01-05 | 854 | 2442
+North | 2026-01-06 | 792 | 3234
+(180 rows)
+
+Q5. 7-day moving average (first 6 days average the days available)
+region | sale_date | amount | avg_7d
+North | 2026-01-01 | 754 | 754.0
+North | 2026-01-02 | 125 | 439.5
+North | 2026-01-03 | 381 | 420.0
+North | 2026-01-04 | 328 | 397.0
+North | 2026-01-05 | 854 | 488.4
+North | 2026-01-06 | 792 | 539.0
+(180 rows)
+
+Q6. Month-to-date total
+region | sale_date | amount | mtd_total
+North | 2026-01-01 | 754 | 754
+North | 2026-01-02 | 125 | 879
+North | 2026-01-03 | 381 | 1260
+North | 2026-01-04 | 328 | 1588
+North | 2026-01-05 | 854 | 2442
+North | 2026-01-06 | 792 | 3234
+(180 rows)
+
+Q7. Month-on-month growth percentage
+region | month | total | growth_pct
+North | 2026-01 | 17435 | None
+North | 2026-02 | 14378 | -17.53
+North | 2026-03 | 16403 | 14.08
+South | 2026-01 | 14456 | None
+South | 2026-02 | 16809 | 16.28
+South | 2026-03 | 17567 | 4.51
+(6 rows)
+
+Q8. Top 3 sales days per region (RANK keeps ties)
+region | sale_date | amount | rnk
+North | 2026-01-19 | 990 | 1
+North | 2026-01-28 | 967 | 2
+North | 2026-02-04 | 949 | 3
+South | 2026-03-08 | 997 | 1
+South | 2026-02-12 | 987 | 2
+South | 2026-02-05 | 982 | 3
+(6 rows)
+
+Q9. Each day's share of its region total
+region | sale_date | amount | share_pct
+North | 2026-01-01 | 754 | 1.56
+North | 2026-01-02 | 125 | 0.26
+North | 2026-01-03 | 381 | 0.79
+North | 2026-01-04 | 328 | 0.68
+North | 2026-01-05 | 854 | 1.77
+North | 2026-01-06 | 792 | 1.64
+(180 rows)
+
+Q10. Days that beat the previous day
+region | sale_date | amount | prev_amount
+North | 2026-01-03 | 381 | 125
+North | 2026-01-05 | 854 | 328
+North | 2026-01-08 | 704 | 658
+North | 2026-01-10 | 195 | 132
+North | 2026-01-11 | 338 | 195
+North | 2026-01-12 | 716 | 338
+(86 rows)
